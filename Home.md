@@ -236,3 +236,14 @@ Et a partir de là on ne va plus utiliser une classe MysqlDataSource mais une cl
 Au démarrage de l’application on peut ouvrir automatiquement un certain nombre de connexions avec la commande  datasource.setInitialSize(5) ;
 5 connexions vont etre ouverte est mise à disposition dans le pool de connexions.
 Dans mysql on peut utiliser la commande SHOW PROCESSLIST pour voir les nombre de connexions ouvertes.
+
+### 14 - Le repository
+Il y a un standard qui consiste à créer une couche logiciel dite couche **repository** ou **DAO (Data access Object)** ce sont des composants qui vont avoir pour prérogative de gérer toute opération de lecture et d’écriture vers une source de données d’une entité. Ce sont les **opération CRUD (create, Read, update, Delete)**.
+Le package contenant cette classe ce nomme souvent Repository ou DAO et on appelera la classe nomclasseRepositoryImpl qui va manipuler les données d’une classe dans le package Entity.
+
+Exemple :
+Entity→joueur.java
+Repository →joueurRepositoryImpl.java ou on aure nos opérations de CRUD
+
+### 15 - Première implémentation du repository
+Dans notre repository on va créer une classe JoueurRepositoryImpl dans laquelle on va créer les méthodes CRUD create, update, delete etc. Mais dans chacune de ces méthodes cela va nécessiter l’instanciation d’une DataSource. On va donc dans le chapitre d’aprés essayer de centraliser cette instanciation. Je n’ai pas écrit les autres méthodes mais la partie en gras serait identique pour toutes les méthodes.
