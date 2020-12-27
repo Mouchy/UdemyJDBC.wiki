@@ -1,7 +1,111 @@
 # Java et les bases de données avec JDBC, Hibernate et JPA
-## Section 2:Mise en place de l'environnement
+## Section 2: Mise en place de l'environnement
+### 4 - Installer le serveur de base de données
+On va utiliser une base **MySQL**
+
+A l'installation de MySQL un utilisateur root est créé automatiquement et on nous demande de choisir un mot de passe.
+Lors de l'installation on nous propose aussi de créer un utilisateur ce que j'ai fait bien qu'on puisse le créer plus tard à la main avec une requête SQL.
+
+Sous mac j'ai eu un problème de TimeZone 
+
+Pour l'instant j'ai résolu le problème en positionnant la variable time_zone avant chaque démarrage de mysql 
+Ouvrir un invité de commande puis Aller dans le répertoire /usr/local/mysql/bin 
+se connecter à la base 
+
+`mysql -u root -p `
+
+ou
+
+`./mysql -u root -p `
+
+Puis 
+
+`SET GLOBAL time_zone =  '+03:00'; `
+
+### 5 - Installer le client DBeaver et se connecter à MySQL
+
+On va aussi utiliser **DBeaver** pour l'interface graphique avec Mysql. Il en existe d'autre comme TOAD ou SQuirrel.
+
+### 6 - Créer la base de données tennis
+
+Pour créer la base TENNIS:
+Demarrer Mysql si ce n'est pas fait automatiquement
+
+Se connecter avec un client type DBeaver en root
+Ouvrir un editeur SQL et executer les commandes suivantes :
+
+CREATE DATABASE TENNIS DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+
+Puis créer les tables
+
+USE TENNIS;
+
+CREATE TABLE JOUEUR(
+ID BIGINT NOT NULL AUTO_INCREMENT,
+NOM VARCHAR(20) NOT NULL,
+PRENOM VARCHAR(20),
+SEXE CHAR(1) NOT NULL,/*H, F*/
+PRIMARY KEY(ID)
+) ENGINE=InnoDB;
 
 
+CREATE TABLE TOURNOI(
+ID BIGINT NOT NULL AUTO_INCREMENT,
+NOM VARCHAR(20) NOT NULL,
+CODE VARCHAR(2) NOT NULL,
+PRIMARY KEY(ID)
+) ENGINE=InnoDB;
 
 
+CREATE TABLE EPREUVE(
+ID BIGINT NOT NULL AUTO_INCREMENT,
+ANNEE SMALLINT NOT NULL,
+TYPE_EPREUVE CHAR(1) NOT NULL,/*H, F*/
+ID_TOURNOI BIGINT NOT NULL,
+PRIMARY KEY(ID),
+FOREIGN KEY(ID_TOURNOI) REFERENCES TOURNOI(ID)
+) ENGINE=InnoDB;
 
+
+CREATE TABLE MATCH_TENNIS(
+ID BIGINT NOT NULL AUTO_INCREMENT,
+ID_EPREUVE BIGINT NOT NULL,
+ID_VAINQUEUR BIGINT NOT NULL,
+ID_FINALISTE BIGINT NOT NULL,
+PRIMARY KEY(ID),
+FOREIGN KEY(ID_VAINQUEUR) REFERENCES JOUEUR(ID),
+FOREIGN KEY(ID_FINALISTE) REFERENCES JOUEUR(ID),
+FOREIGN KEY(ID_EPREUVE) REFERENCES EPREUVE(ID)
+) ENGINE=InnoDB;
+
+CREATE TABLE SCORE_VAINQUEUR(
+ID BIGINT NOT NULL AUTO_INCREMENT,
+ID_MATCH BIGINT NOT NULL,
+SET_1 TINYINT NULL,/*normalement NOT NULL sauf si abandon*/
+SET_2 TINYINT NULL,/*normalement NOT NULL sauf si abandon*/
+SET_3 TINYINT NULL,
+SET_4 TINYINT NULL,
+SET_5 TINYINT NULL,
+PRIMARY KEY(ID),
+FOREIGN KEY(ID_MATCH) REFERENCES MATCH_TENNIS(ID)
+) ENGINE=InnoDB;
+
+## Section 3 - Opérations de base en JDBC
+### 7 - première connexion
+
+Créer un projet avec maeven et ajouter les lignes ci-dessous dans le fichier pom.xml.
+
+`<dependencies> 
+   <dependency> 
+       <groupId>mysql</groupId>
+       <artifactId>mysql-connector-java</artifactId>
+       <version>8.0.13</version>
+   </dependency>
+</dependencies> `
+
+On peut aussi ajouter dans le fichier pom.xml les lignes ci-dessous pour indiquer à maeven que l’on est en java 11 en tout cas à l’instant ou j’écris ça. Plus tard il faudra surement l’adapter…
+
+`<properties> 
+   <maven.compiler.source>11</maven.compiler.source> 
+   <maven.compiler.target>11</maven.compiler.target> 
+</properties> `
