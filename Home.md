@@ -217,3 +217,22 @@ public class TestDeConnection {
                 e.printStackTrace();
             }
         }
+
+## Section 4 JDBC dans les applications
+### 12 - La classe Datasource
+Pour se connecter à la base on a utilisé la classe DriverManager dans les exemples précédents mais depuis JDBC 2+ il existe une autre manière de se connecter qui est d’utiliser l’interface DataSource.
+Mysql fourni une classe qui implémente cette interface qui est MySQLDataSource
+
+Le pool de connexion (13)
+L’ouverture d’une connexion avec une base de données est un processus lent. On ne peut pas ouvrir une connexion à chaque fois que l’on veut lire ou écrire dans la base cela rendrait l’application inutilisable. C’est pour cela qu’on était créé les pools de connexions. C’est un ensemble de connexions à la base déjà ouverte.
+On utilise pour cela des librairies qui vont nous fournir ces pools de connexions :
+On a commons DBCP (DataBase Connexion Pools) de la fondation Apache
+On a C3P0
+On a aussi HikariCP qui est recommandé par le formateur
+
+Dans nos exemples on va utiliser commons DBCP on va pour cela l’ajouter dans pom.xml en faisant une recherche avec commons dbcp.
+Et a partir de là on ne va plus utiliser une classe MysqlDataSource mais une classe générique BasicDatasource.
+
+Au démarrage de l’application on peut ouvrir automatiquement un certain nombre de connexions avec la commande  datasource.setInitialSize(5) ;
+5 connexions vont etre ouverte est mise à disposition dans le pool de connexions.
+Dans mysql on peut utiliser la commande SHOW PROCESSLIST pour voir les nombre de connexions ouvertes.
