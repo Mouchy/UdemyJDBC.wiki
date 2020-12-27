@@ -109,3 +109,44 @@ On peut aussi ajouter dans le fichier pom.xml les lignes ci-dessous pour indique
    <maven.compiler.source>11</maven.compiler.source> 
    <maven.compiler.target>11</maven.compiler.target> 
 </properties> `
+
+On va créer une classe TestDeConnection pour tester notre connection avec la ligne 
+
+`conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/tennis?, "DBCOURS","DBCOURS");`
+
+### 8 - Lire une ou plusieurs lignes d’une table
+
+On obtient un objet ResultSet de résultat. 
+
+Mais le serveur de base de données à stocké le résultat de la requête dans la mémoire du serveur sans le retourner. En effet si la table contient des milliards d’enregistrement on sera bien content que le serveur ne renvoie pas tout au risque de saturer le réseau. On va donc devoir demander au serveur qu’il nous retourne les résultats de la requête ligne par ligne. 
+
+On va utiliser la méthode **rs.next()** pour récupérer la prochaine ligne de résultat. Mais rs.next va retourner un boolean pour indiquer si la requête à ramener des données et si il y a des données qui suivent on a donc boolean **b = rs.next();**
+
+`public class TestDeConnection {
+    public static void main(String... args){
+        Connection conn = null;
+        try {
+            //MySQL driver MySQL Connector
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/tennis?, "DBCOURS","DBCOURS");
+            Statement statement = conn.createStatement() ;
+            ResultSet rs = statement.executeQuery(« SELECT NOM , PRENOM, ID FROM JOUEUR ») ;
+
+            while (rs.next()) {
+                String nom = rs.getString(« NOM ») ;
+                Int id = rs.getInt(« ID ») ;
+            }
+            System.out.println("success");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        finally {
+            try {
+                if (conn!=null) {
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}`
