@@ -185,3 +185,35 @@ public class TestDeConnection {
         }
     }
 }
+
+
+### 10 - Requêtes paramétrées : PreparedStatement
+public class TestDeConnection {
+    public static void main(String... args){
+        Connection conn = null;
+        try {
+            //MySQL driver MySQL Connector
+           conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/tennis?, "manu","xevrod2x");
+           PreparedStatement preparedStatement = conn.preparedStatement(« SELECT NOM , PRENOM, ID FROM JOUEUR where id= ? ») ;
+            long identifiant = 128L ;
+            preparedStatement.setLong(1,  identifiant) ;
+           ResultSet rs = preparedStatement.executeQuery() ;
+
+            while (rs.next()) {
+                String nom = rs.getString(« NOM ») ;
+                Long id = rs.getLong(« ID ») ;
+            }
+           
+            System.out.println("success");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        finally {
+            try {
+                if (conn!=null) {
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
