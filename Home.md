@@ -150,3 +150,38 @@ On va utiliser la méthode **rs.next()** pour récupérer la prochaine ligne de 
         }
     }
 }`
+
+
+### 9 - Terminer proprement la requête
+La fermeture de la connexion avec con.close() effectuera la fermeture de tous les statement créé et de tous les resultSet du coup le rs.close() et statement.close() ci-dessous ne sont pas nécessaire, 
+
+public class TestDeConnection {
+    public static void main(String... args){
+        Connection conn = null;
+        try {
+            //MySQL driver MySQL Connector
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/tennis?, "manu","xevrod2x");
+            Statement statement = conn.createStatement() ;
+            ResultSet rs = statement.executeQuery(« SELECT NOM , PRENOM, ID FROM JOUEUR ») ;
+
+            while (rs.next()) {
+                String nom = rs.getString(« NOM ») ;
+                Int id = rs.getInt(« ID ») ;
+            }
+            rs.close() ;
+            statement.close() ;
+            System.out.println("success");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        finally {
+            try {
+                if (conn!=null) {
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
