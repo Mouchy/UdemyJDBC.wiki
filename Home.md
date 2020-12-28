@@ -247,3 +247,18 @@ Repository →joueurRepositoryImpl.java ou on aure nos opérations de CRUD
 
 ### 15 - Première implémentation du repository
 Dans notre repository on va créer une classe JoueurRepositoryImpl dans laquelle on va créer les méthodes CRUD create, update, delete etc. Mais dans chacune de ces méthodes cela va nécessiter l’instanciation d’une DataSource. On va donc dans le chapitre d’aprés essayer de centraliser cette instanciation. Je n’ai pas écrit les autres méthodes mais la partie en gras serait identique pour toutes les méthodes.
+
+### 17 - Partage de la DataSource
+Avec le code ci-dessus on va initialiser 5 connections à chaque méthode plutôt que d’utiliser les 5 connections déjà ouverte 
+datasource.setInitialSize(5) ;
+
+Pour cela il existe plusieurs solutions.
+    • La première est d’utiliser un JNDI (Java Naming and Directory Interface) On parlera de cette méthode lors du chapitre sur l’intégration à une application Web.
+    • La seconde méthode serait d’utiliser un contexte applicatif, c’est une technologie Java EE qui est CDI (Context and Dependency Injection) ou d’utiliser Spring.
+    • Troisième solution que l’on va utiliser on va créer une instance de DataSource au premier besoin que l’on va stocker dans une propriété static d’une nouvelle classe. Et on réutilisera a chaque fois cette instance lorsque l’on aura besoin d’une connexion. C’est inspiré de deux design pattern le Singleton et Factory
+
+On va donc créer une nouvelle classe DataSourceProvider
+
+### 18 - Auto-incréments
+
+Pour récupérer les informations qui sont auto-incrémenté dans la base comme une clé d’identifiant il existe une méthode avec JDBC dans la classe statement et  aussi preparedStatement qui bénéficie d’une méthode spécifique qui s’appel getGeneratedKeys. Par contre on doit activer cette méthode au niveau de la requête pour indiquer que l’on veut ces valeurs auto-généré avec le mot clé Statement.RETURN_GENERATES_KEYS  . En retour d’un insert dans la table correspondante on peut avoir plusieurs colonnes avec une valeur auto-généré. On va donc récupérer ces valeurs dans un ResultSet.
