@@ -262,3 +262,5 @@ On va donc créer une nouvelle classe DataSourceProvider
 ### 18 - Auto-incréments
 
 Pour récupérer les informations qui sont auto-incrémenté dans la base comme une clé d’identifiant il existe une méthode avec JDBC dans la classe statement et  aussi preparedStatement qui bénéficie d’une méthode spécifique qui s’appel getGeneratedKeys. Par contre on doit activer cette méthode au niveau de la requête pour indiquer que l’on veut ces valeurs auto-généré avec le mot clé Statement.RETURN_GENERATES_KEYS  . En retour d’un insert dans la table correspondante on peut avoir plusieurs colonnes avec une valeur auto-généré. On va donc récupérer ces valeurs dans un ResultSet.
+
+## Section 5 Interaction avec la logique métier
