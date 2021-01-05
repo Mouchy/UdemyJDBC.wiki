@@ -264,3 +264,52 @@ On va donc créer une nouvelle classe DataSourceProvider
 Pour récupérer les informations qui sont auto-incrémenté dans la base comme une clé d’identifiant il existe une méthode avec JDBC dans la classe statement et  aussi preparedStatement qui bénéficie d’une méthode spécifique qui s’appel getGeneratedKeys. Par contre on doit activer cette méthode au niveau de la requête pour indiquer que l’on veut ces valeurs auto-généré avec le mot clé Statement.RETURN_GENERATES_KEYS  . En retour d’un insert dans la table correspondante on peut avoir plusieurs colonnes avec une valeur auto-généré. On va donc récupérer ces valeurs dans un ResultSet.
 
 ## Section 5 Interaction avec la logique métier
+### 22 La couche de contrôle
+
+La couche de contrôle est la couche qui va accéder à nos service. Cela peut être une simple interface de saisie en ligne de commande, un automate etc.
+
+La plupart du temps on va créer cette classe dans un package indépendant du package du service
+
+## Section6 : Introduction aux framework ORM 
+### Les limites de JDBC (23)
+
+### 24 Qu’est qu’un framework ORM
+
+La fonction d’un ORM consiste à effectuer de maniére transparente et automatique la convertion d’un objet en donné relationnel et inversement. Mais l’ORM ne peut pas deviner tout seul les conversion qu’il doit faire, le developpeur va devoir l’aider.
+Le problème de granularité, on n’a pas forcément de relation 1 pour 1 entre une table relationnel et un objet du modèle métier.
+Le problème d’identité il est impossible d’identifier que 2 instances d’un objet sont les mêmes.
+
+### 26 Configurer Hibernate ORM
+On peut configurer Hibernate de deux façons soit dans le code soit avec un fichier de configuration que l’on place dans le répertoire resources de notre application et que l’on nomme hibernate.cfg.xml
+
+### 27 Mapping rapide d’une entité
+On ajoute dans le fichier hibernate.cfg.xml la déclaration de nos tables
+Pour faire le mapping entre notre classe java et la table base de données correspondante on va devoir annoter notre code.
+
+Dans le package entity contenant les classes en relation avec la base de donnée on va devoir annoter  les classes avec l’annotation **@Entity** du package **javax.persistence** et non pas du package Hibernate. Hibernate va considérer que la table joueur est associé à une table du même nom. La casse n’a pas d’importance classe Joueur et table joueur.
+
+@Entity
+public class Joueur {
+}
+
+Si le nom de la table n’est identique a celui de la classe il faut rajouter une annotation **@Table(mame= »nom _de_la_table »**)
+
+@Entity
+**@Table(name= »MATCH_TENNIS »)**
+public class Match{
+}
+
+L’annotation **@Id** est obligatoire elle indique qu’elle propriété ou quelle combinaison de propriété constitue l’identifiant unique d’un objet qui correspond en général aux colonnes qui constituent la clé primaire de l’enregistrement en base de données
+
+@Entity
+public class Joueur {
+    **@Id**
+    private Long Id ;
+}
+
+On va devoir indiquer à Hibernate qui incrémente cette identifiant, dans notre exemple il s’agit de mySQL via l’annotation **@GeneratedValue(strategy = GenereationType.IDENTITY**).
+
+On devrait aussi d’ecrire chaque propriété de notre classe avec chaque colonne de la table correspondant. Si on ne le fait pas Hibernate considére qu’il doit associé chaque propriété de la classe avec la table avec la correspondance des noms.
+
+### 28 Session et lecture d’un enregistrement
+On va devoir obtenir un objet **SessionFactory** on ne va en instancier que un seul car cela prend un peu de temps. En general on va créer une classe dédié pour conserver cette information de session de base de données. Et cette classe s’appel en général HibernateUtil. En général on met cette classe dans le package core à la racine du package.
